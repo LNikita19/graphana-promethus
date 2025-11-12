@@ -1,0 +1,35 @@
+# Prometheus Configuration for WhatsApp Callback Logger Demo
+
+global:
+  scrape_interval: 15s # How frequently to scrape targets
+  evaluation_interval: 15s # How frequently to evaluate rules
+
+# Alertmanager configuration (optional)
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+# Load rules once and periodically evaluate them
+rule_files:
+  # - "alerts.yml"
+
+# Scrape configurations
+scrape_configs:
+  # Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # WhatsApp Callback Logger Application
+  - job_name: 'whatsapp-callback-logger'
+    scrape_interval: 10s
+    static_configs:
+      - targets: ['host.docker.internal:3001']  # Works with extra_hosts in docker-compose
+        labels:
+          app: 'whatsapp-callback-logger'
+          environment: 'demo'
+    # Note: docker-compose.yml includes extra_hosts mapping for host.docker.internal
+    # If running Prometheus outside docker-compose, use:
+    # - targets: ['172.17.0.1:3001'] (Linux) or ['172.18.0.1:3001'] (depends on network)
+    # - targets: ['localhost:3001'] (if Prometheus runs natively on host)

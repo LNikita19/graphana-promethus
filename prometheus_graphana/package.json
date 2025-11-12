@@ -1,0 +1,26 @@
+{
+  "name": "whatsapp-callback-logger",
+  "version": "1.0.0",
+  "description": "Demo application for Grafana & Prometheus training - generates WhatsApp callback logs",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "keywords": [
+    "prometheus",
+    "grafana",
+    "logging",
+    "monitoring"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "prom-client": "^15.1.0",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}
